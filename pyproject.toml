@@ -38,6 +38,7 @@ freehand = "freehand.cli:main"
 [project.optional-dependencies]
 dev = ["pytest>=8", "pyflakes>=3"]
 copilot = ["microsoft-copilot-sdk==2.0.6; python_version >= '3.11'"]
+acp = ["agent-client-protocol>=1.1,<2"]
 vertex = ["google-auth[requests]>=2,<3"]
 
 [tool.setuptools.dynamic]

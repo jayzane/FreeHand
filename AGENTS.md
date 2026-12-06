@@ -37,6 +37,9 @@ When changing `desktop/`, run `python3 ../.github/scripts/npm_audit.py`, `npm ru
   JavaScript, no build step and no dependency. `desktop/` is an Electron shell around it and holds no agent code.
 - `src/freehand/mcp.py`: the MCP client behind `freehand mcp`. Servers are reached from bash; they are never turned
   into tools of the model.
+- `src/freehand/acp/`: FreeHand as an Agent Client Protocol agent (`freehand acp`), for editors such as T3 Code and
+  Zed. It reuses `control.Controller`, so a turn, its snapshot and its stop behave as they do in the browser
+  interface; `options.py` only reshapes the model and effort discovery both interfaces already have.
 - `src/freehand/prompt.md`: the system prompt.
 - `tests/`: offline tests. `fakes.py` and `fake_providers.py` script the model APIs; `repl_driver.py` drives the
   interactive interface in a pseudo-terminal.

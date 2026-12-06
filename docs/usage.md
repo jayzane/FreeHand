@@ -19,6 +19,7 @@ freehand --provider openai-chat --api-base https://openrouter.ai/api/v1 --model 
 freehand models           # the models you can use (--provider for another provider's, --sync to refresh catalog)
 freehand skills           # the skills a session here is told about
 freehand web              # the same sessions in a browser window (see below)
+freehand acp              # the same sessions in an editor that speaks ACP (T3 Code, Zed; see below)
 freehand mcp              # MCP servers: list, add (--persistent for long-lived stdio), remove (see below)
 freehand sessions         # list (--all), `sessions export <id> [-o page.html]`, `sessions rm <id>`
 freehand stats            # token use over the last 7 days, next to Codex and Claude Code from their local logs
@@ -303,6 +304,25 @@ With `--json`, stdout carries one JSON object per line instead:
 
 `schema` is 1. It goes up when an event changes its meaning or loses a field; new events and new fields do not
 change it, so ignore what you do not know.
+
+## In an editor (ACP)
+
+`freehand acp` speaks the [Agent Client Protocol](https://agentclientprotocol.com) on stdin/stdout, so an editor or
+app that drives agents that way — T3 Code, Zed — can use FreeHand as its agent. It needs the optional SDK:
+
+```bash
+pip install 'freehand-ai[acp]'    # or: uv tool install 'freehand-ai[acp]'
+```
+
+Point the client at `freehand acp`; it starts in the folder the editor sends and reads the same
+`~/.freehand/config.json` a session there would, so the models, the key and the effort come from your settings.
+
+- Each ACP session is a FreeHand session on disk, visible to `freehand sessions` and in the browser interface.
+- The model picker lists what the service publishes (or the connection's saved list); the reasoning picker lists
+  the levels that model takes there. Both come from the same discovery the terminal and the browser use.
+- A stopped turn is the editor's Stop button: `session/cancel` interrupts it as Esc does, and the session goes on.
+- Images and files the editor attaches are sent to the model; a file mention becomes its path, which the model
+  reads with its own tools.
 
 ## Trust and permissions
 

@@ -1134,6 +1134,17 @@ def update_command(prefix: Path, package_file: Path) -> list[str] | None:
     return [sys.executable, "-m", "pip", "install", "--upgrade", "--force-reinstall", SOURCE]
 
 
+def cmd_acp(args: argparse.Namespace) -> int:
+    """`freehand acp`: an ACP agent on this process's stdin and stdout, for an editor to drive."""
+    try:
+        from freehand.acp.agent import serve
+    except ImportError as exc:                   # the SDK is an optional dependency
+        print(f"`freehand acp` needs the ACP SDK: pip install 'freehand-ai[acp]' ({exc})", file=sys.stderr)
+        return 2
+    serve()
+    return 0
+
+
 def cmd_update(args: argparse.Namespace) -> int:
     import freehand
     cmd = update_command(Path(sys.prefix), Path(freehand.__file__))
@@ -1279,6 +1290,8 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_gc)
     sub.add_parser("update", help="upgrade Freehand with the tool that installed it (uv, pipx or pip)").set_defaults(
         func=cmd_update)
+    sub.add_parser("acp", help="speak Agent Client Protocol on stdin/stdout (T3 Code, Zed and other ACP clients)"
+                   ).set_defaults(func=cmd_acp)
     p = sub.add_parser("check", help="live check of a provider or sign-in with a tiny agent run")
     p.add_argument("service", nargs="?", choices=[*KEY_SERVICES], help="service preset (e.g. gemini, deepseek)")
     p.add_argument("--provider", default=argparse.SUPPRESS, choices=list(providers.PROVIDERS))
